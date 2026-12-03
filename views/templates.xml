@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="books_list" name="Nos livres">
+        <t t-call="website.layout">
+            <div class="container py-4">
+                <h1>Nos livres</h1>
+                <ul>
+                    <t t-foreach="books" t-as="book">
+                        <li class="mb-3">
+                            <a t-attf-href="/livres/#{book.id}">
+                                <strong t-out="book.name"/>
+                            </a>
+                            <span> - </span>
+                            <span t-out="book.author"/>
+                            <span t-if="book.copies_available > 0" class="text-success">
+                                - Disponible
+                            </span>
+                            <span t-else="" class="text-danger">
+                                - Tous empruntés
+                            </span>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+        </t>
+    </template>
+
+    <template id="book_detail" name="Détail du livre">
+        <t t-call="website.layout">
+            <div class="container py-4">
+                <h1 t-out="book.name"/>
+                <p>
+                    <strong>Auteur : </strong>
+                    <span t-out="book.author"/>
+                </p>
+                <p>
+                    <strong>Résumé : </strong>
+                    <span t-out="book.summary"/>
+                </p>
+                <p>
+                    <strong>Exemplaires disponibles : </strong>
+                    <span t-out="book.copies_available"/>
+                </p>
+                <a href="/livres">Retour aux livres</a>
+            </div>
+        </t>
+    </template>
+
+    <record id="menu_website_books" model="website.menu">
+        <field name="name">Nos livres</field>
+        <field name="url">/livres</field>
+        <field name="parent_id" ref="website.main_menu"/>
+    </record>
+</odoo>
